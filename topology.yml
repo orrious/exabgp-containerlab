@@ -1,0 +1,22 @@
+name: exabgp-lab
+
+mgmt:
+  network: exabgp-mgmt
+  ipv4-subnet: 172.30.30.0/24
+  ipv6-subnet: 3fff:172:30:30::/64
+
+topology:
+  nodes:
+    exabgp:
+      kind: linux
+      image: exabgp-ol9:latest
+      mgmt-ipv4: 172.30.30.2
+      binds:
+        - pipe_redirect.sh:/etc/exabgp/pipe_redirect.sh
+        - exabgp.conf:/etc/exabgp/exabgp.conf
+
+    ceos:
+      kind: ceos
+      image: ceos:4.35.2F
+      mgmt-ipv4: 172.30.30.3
+      startup-config: ceos-config.cfg
